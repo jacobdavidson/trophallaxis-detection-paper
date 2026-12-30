@@ -26,7 +26,7 @@ In the paper's 116 trials this gives 2,465 events from 3,990 candidates. On 105 
 | F1 | 0.81 | 0.72–0.87 |
 | Predicted / scored time | 0.89 | 0.77–1.00 |
 
-F1 ranges from 0.46 (OLE) to 0.96 (OCIO4) across treatments. The test labels were made by correcting the predictions of an earlier classifier, so they may be biased towards it.
+F1 ranges from 0.46 (OLE) to 0.96 (OCIO4) across treatments, but each treatment has only 15 test candidates, so these differences are uncertain. The test labels were made by correcting the predictions of an earlier classifier, so they may be biased towards it.
 
 ## Scored candidates
 
