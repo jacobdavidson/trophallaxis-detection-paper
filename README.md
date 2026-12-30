@@ -2,6 +2,8 @@
 
 Detects trophallaxis between pairs of bees in top-view videos. A filter on the tracks selects candidate contacts, and a video classifier ([FERAL](https://github.com/Skovorp/feral)) labels every frame of each candidate. This repository trains the classifier, applies it to all trials, exports the events and evaluates them. The steps run with [Mosaic](https://github.com/EcodylicScience/mosaic).
 
+The method builds on an earlier project in the BioroboticsLab, [trophollaxis_behavior_detection](https://github.com/BioroboticsLab/trophollaxis_behavior_detection), which first combined a filter on the tracks with FERAL to detect trophallaxis in these recordings. This is a new implementation, using more training data and using Mosaic to drive the different steps.
+
 ![A video of two bees next to the clips centred on each of them, with a label that appears while trophallaxis is detected](images/detection.gif)
 
 ## Method
