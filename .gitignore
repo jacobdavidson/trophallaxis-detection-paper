@@ -1,0 +1,15 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv*/
+.DS_Store
+.claude/
+paths*.yaml
+!paths.example.yaml
+outputs/
+data/
+*.pt
+*.parquet
+*.npz
+*.csv
+*.mp4
+!annotations/*.csv

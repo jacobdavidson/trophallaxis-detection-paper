@@ -1,0 +1,39 @@
+{
+  "training_config_sha256": "c0935d925a518c310e68692800555cc9b96f7649f2284e3c65ede95745dfd3ad",
+  "labels_sha256": "cd61a1cb887d1165228c3004dbc9ff7a39c92a37aeacb6d300a8e5f81339ec2e",
+  "weights_sha256": {
+    "released": "b9a99674c1d6a8961a19ab65bf1ee6e6074f4a259fc65a3fc0861de7091c4224",
+    "as_trained": "fad6faa0e4c7924023af5fbb0288d7d5741542d050af6588248435e72e629c67"
+  },
+  "passes": {
+    "detect": {
+      "run_ids": {
+        "convert": "convert-trex_npz.0.3-3d47f5c74c",
+        "smooth": "0.4-cc92a6515a",
+        "crop_smooth": "0.4-fdb7e09aac",
+        "pairs": "0.3-f53ae90459",
+        "crops": "0.5-fb55547e75",
+        "feral": "0.3-a3959c1410"
+      },
+      "entries_sha256": "4404b8cf597ea4962099350820f11adce65f2ea3148c3e4b383b4c4b73a66ccb"
+    },
+    "detect_1280x720": {
+      "run_ids": {
+        "convert": "convert-trex_npz.0.3-3d47f5c74c",
+        "smooth": "0.4-cc92a6515a",
+        "crop_smooth": "0.4-fdb7e09aac",
+        "pairs": "0.3-84f65278fc",
+        "crops": "0.5-dfdcb24235",
+        "feral": "0.3-9ee03b73f2"
+      },
+      "entries_sha256": "08e1f00d8dbaff0e4b83a5265e5d315ce39219301dc04cb5d09d65ee3a4b9d7e"
+    }
+  },
+  "tables": {
+    "03_export/trophallaxis_events.csv": "f1aedd961548ab06006d6e497dc40581925103bb5b66534491ebd66520e08d17",
+    "03_export/trophallaxis_per_pair.csv": "b8a2b16c59cf2cbef1428cba5a40494f2decaf58a1cd6328b29c7443f1b681f1",
+    "03_export/trophallaxis_per_bee.csv": "729155172c5b6ce07fcd2345118db8049d8d67ba780f2a7284b899ed13cca413",
+    "03_export/trophallaxis_per_sequence.csv": "2588e2b8fbdfd2f82b1abd1245aeb2d10f67498a10dc82a9d1456c1c8b34d104",
+    "04_test_metrics.csv": "f2da929b708e222a08e6d611276170b0eec2eca3d346b706856adf79709fbc3a"
+  }
+}

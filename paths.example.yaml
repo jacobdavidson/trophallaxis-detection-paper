@@ -1,0 +1,6 @@
+# Copy to paths.yaml. Relative paths are read from this file's folder.
+dataset: /data/troph_px
+outputs: /data/outputs
+tracks_source: /data/tracks
+videos_source: /data/videos
+treatment: /data/bee_IDs.csv

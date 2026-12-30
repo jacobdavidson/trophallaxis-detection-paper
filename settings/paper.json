@@ -1,0 +1,9 @@
+{
+  "fps": 50,
+  "min_event_frames": 50,
+  "frame_size_px": [1920, 1080],
+  "group_pattern": "^([A-Za-z0-9]+)_",
+  "low_resolution_sequences": ["OLE_1", "OLE_2", "hex_2"],
+  "cm_per_pixel_range": [0.0125, 0.0145],
+  "cm_per_pixel_exceptions": ["OCIO4_08"]
+}

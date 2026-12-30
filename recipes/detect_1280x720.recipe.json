@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "name": "trophallaxis-detect_1280x720",
+  "steps": [
+    {
+      "id": "convert",
+      "type": "op",
+      "kind": "convert-tracks",
+      "params": {
+        "source_format": "trex_npz",
+        "params": {},
+        "merge_per_sequence": null,
+        "group_from": null
+      }
+    },
+    {
+      "id": "smooth",
+      "type": "feature",
+      "feature": "trajectory-smooth",
+      "inputs": ["tracks"],
+      "params": {
+        "speed_threshold": null,
+        "interpolate_centroid": true,
+        "interpolate_pose": true,
+        "expand_frames": 20,
+        "savgol_window": 5,
+        "savgol_polyorder": 3,
+        "long_run_frames": 30,
+        "angle_columns": [],
+        "position_columns": null,
+        "median_window": null
+      },
+      "tracks": {
+        "step": "convert"
+      }
+    },
+    {
+      "id": "pairs",
+      "type": "feature",
+      "feature": "pair-interaction-filter",
+      "inputs": [
+        {
+          "step": "smooth"
+        }
+      ],
+      "params": {
+        "shift_dist": 15.0,
+        "max_dist": 40.0,
+        "require_facing": true,
+        "max_inv_orientation_diff_deg": 80.0,
+        "morphological_structure_size": 25,
+        "min_run_frames": 250,
+        "frame_padding": 10,
+        "px_scale": 0.68,
+        "position_columns": ["X#head", "Y#head"],
+        "use_pixel_coords": true,
+        "pose_head_index": null
+      },
+      "tracks": {
+        "step": "convert"
+      }
+    },
+    {
+      "id": "crop_smooth",
+      "type": "feature",
+      "feature": "trajectory-smooth",
+      "inputs": ["tracks"],
+      "params": {
+        "speed_threshold": null,
+        "interpolate_centroid": true,
+        "interpolate_pose": true,
+        "expand_frames": 20,
+        "savgol_window": 25,
+        "savgol_polyorder": 2,
+        "long_run_frames": 30,
+        "angle_columns": ["ANGLE"],
+        "position_columns": ["X#head", "Y#head"],
+        "median_window": 11
+      },
+      "tracks": {
+        "step": "convert"
+      }
+    },
+    {
+      "id": "crops",
+      "type": "feature",
+      "feature": "interaction-crop-pipeline",
+      "inputs": [
+        {
+          "step": "crop_smooth"
+        },
+        {
+          "step": "pairs"
+        }
+      ],
+      "params": {
+        "crop_size": [54, 54],
+        "pose": {
+          "pose_n": 7,
+          "pose_indices": null,
+          "x_prefix": "poseX",
+          "y_prefix": "poseY",
+          "confidence_prefix": "poseP",
+          "keypoint_names": null
+        },
+        "center_mode": "default",
+        "center_offset_px": 15.0,
+        "rotate_to_heading": true,
+        "heading_points": [3, 6],
+        "angle_col": "ANGLE",
+        "margin_factor": 1.5,
+        "interpolation": 1,
+        "background_color": 0,
+        "body_mask": false,
+        "body_mask_length_px": 96,
+        "body_mask_width_px": 64,
+        "use_clahe": true,
+        "clahe_clip_limit": 2.56,
+        "clahe_tile_grid_size": 25,
+        "grayscale": true,
+        "crop_both_individuals": true,
+        "output_fps": null,
+        "center_columns": ["X#head", "Y#head"],
+        "clahe_tile_px": 17
+      },
+      "tracks": {
+        "step": "convert"
+      }
+    },
+    {
+      "id": "feral",
+      "type": "feature",
+      "feature": "feral",
+      "inputs": [
+        {
+          "step": "crops"
+        }
+      ],
+      "tracks": {
+        "step": "convert"
+      },
+      "params": {
+        "model_dir": "../troph_px_training/models/feral/steady_round2_ema",
+        "model_name": "facebook/vjepa2-vitl-fpc32-256-diving48",
+        "predict_per_item": 64,
+        "chunk_length": 64,
+        "chunk_shift": 16,
+        "chunk_step": 1,
+        "resize_to": 256,
+        "inference_autocast": false,
+        "class_names": null,
+        "decision_threshold": null,
+        "default_class": 0,
+        "device": "cuda",
+        "infer_batch_size": 16
+      }
+    }
+  ]
+}

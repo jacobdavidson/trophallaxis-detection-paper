@@ -1,0 +1,46 @@
+{
+  "run_name": "mosaic",
+  "backbone": "vjepa2_vitl_diving48",
+  "predict_per_item": 64,
+  "model": {
+    "fc_drop_rate": 0.5,
+    "class_weights": "inv_freq_sqrt",
+    "freeze_encoder_layers": 14,
+    "gradient_checkpointing": false,
+    "max_class_weight": null
+  },
+  "data": {
+    "chunk_length": 64,
+    "chunk_shift": 16,
+    "chunk_step": 1,
+    "eval_chunk_shift": null,
+    "eval_smoothing_window": null,
+    "resize_to": 256,
+    "resize_style": "square",
+    "do_aa": true,
+    "part_sample": 1.0,
+    "subsample_keep_rare_threshold": null
+  },
+  "training": {
+    "epochs": 10,
+    "train_bs": 2,
+    "val_bs": 4,
+    "num_workers": 6,
+    "part_warmup": 0.2,
+    "lr": 4e-05,
+    "weight_decay": 0.1,
+    "label_smoothing": 0.1,
+    "compile": false,
+    "patience": null,
+    "grad_clip_norm": null,
+    "log_grad_norm": false,
+    "heavy_log_every": null
+  },
+  "mixup_alpha": 0.8,
+  "ema_decay": 0.999,
+  "seed": 0,
+  "device": "cuda",
+  "starting_checkpoint": null,
+  "max_batches": null,
+  "multilabel_threshold": 0.85
+}
